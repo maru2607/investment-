@@ -233,7 +233,7 @@
 
 <div class="note">
   このアプリは<strong>毎朝7:30頃に、前日終値で確定判定</strong>した結果です。平日22:30の投資スレッドのチェックは、当日の暫定価格で早めに見る役割なので、同じ日でも結論が少しずれることがあります。
-  「押し目」はスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL・SOXL）は、CCIの基準だけ -150 に厳しくしています。
+  バッジは、該当した指標の数と200日線との位置で「買い時寄り」「様子見（下げ止まり待ち／押し目が浅い）」「平常」に分けています。どれもスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL・SOXL）は、CCIの基準だけ -150 に厳しくしています。
 </div>
 
 <section>
@@ -388,16 +388,29 @@ async function fetchSignals(){
   }
 }
 
-function badgeLabel(signal){
-  if(signal === "strong") return "強めの押し目";
-  if(signal === "dip") return "押し目";
+function badgeLabel(r){
+  if(r.verdict === "買い時寄り") return "買い時寄り";
+  if(r.verdict === "様子見") return r.verdict_reason ? `様子見（${r.verdict_reason}）` : "様子見";
+  if(r.verdict === "平常") return "平常";
+  // verdict が無い古いデータ向けの予備表示
+  if(r.signal === "strong") return "強めの押し目";
+  if(r.signal === "dip") return "押し目";
   return "押し目なし";
+}
+
+function verdictRank(r){
+  if(r.error) return 4;
+  if(r.verdict === "買い時寄り") return 0;
+  if(r.verdict === "様子見" && r.verdict_reason === "下げ止まり待ち") return 1;
+  if(r.verdict === "様子見") return 2;
+  return 3;
 }
 
 function renderSignals(data){
   els.updated.textContent = "最終更新: " + new Date(data.updated_at).toLocaleString("ja-JP");
   els.signalsList.innerHTML = "";
-  data.results.forEach(r => {
+  const sorted = [...data.results].sort((a, b) => verdictRank(a) - verdictRank(b) || ((b.hit_count || 0) - (a.hit_count || 0)));
+  sorted.forEach(r => {
     const card = document.createElement("div");
     card.className = "card";
     if(r.error){
@@ -406,7 +419,7 @@ function renderSignals(data){
       els.signalsList.appendChild(card);
       return;
     }
-    const badgeClass = r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
+    const badgeClass = r.verdict === "買い時寄り" ? "strong" : r.verdict === "様子見" ? "dip" : r.verdict === "平常" ? "none" : r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
     let tags = "";
     if(r.leveraged) tags += `<span class="tag lev">3倍レバレッジ</span>`;
     else if(r.high_volatility) tags += `<span class="tag">値動き大</span>`;
@@ -427,7 +440,8 @@ function renderSignals(data){
         </div>
         <div style="text-align:right;">
           <div class="price">${r.price ?? "-"}</div>
-          <span class="badge ${badgeClass}">${badgeLabel(r.signal)}</span>
+          <span class="badge ${badgeClass}">${badgeLabel(r)}</span>
+          <div class="name">${r.hit_count ?? 0} / 5指標に該当</div>
         </div>
       </div>
       <div class="stats">

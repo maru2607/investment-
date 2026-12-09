@@ -144,6 +144,21 @@ def analyze_ticker(symbol: str, name: str):
     else:
         trend_label = "長期トレンドを維持した押し目"
 
+    # 判断寄りの表示ラベル(2026-12-09追加)。該当指標の数と200日線の位置で決める。
+    # 「買い時寄り」もスポット買いの目安であり、買い推奨ではない。
+    if hit_count == 0:
+        verdict = "平常"
+        verdict_reason = None
+    elif ma200_dev_pct is not None and ma200_dev_pct <= MA200_DEV_THRESHOLD:
+        verdict = "様子見"
+        verdict_reason = "下げ止まり待ち"
+    elif hit_count >= 2:
+        verdict = "買い時寄り"
+        verdict_reason = "トレンド維持の押し目"
+    else:
+        verdict = "様子見"
+        verdict_reason = "押し目が浅い"
+
     return {
         "symbol": symbol,
         "name": name,
@@ -157,6 +172,8 @@ def analyze_ticker(symbol: str, name: str):
         "high_volatility": high_vol,
         "leveraged": fetch_symbol in LEVERAGED_SYMBOLS,
         "trend_label": trend_label,
+        "verdict": verdict,
+        "verdict_reason": verdict_reason,
         "signal": signal,
         "hit_count": hit_count,
         "hits": hits,

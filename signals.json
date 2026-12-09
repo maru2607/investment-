@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T07:01:54.247845Z",
+  "updated_at": "2026-12-09T09:31:49.364962Z",
   "results": [
     {
       "symbol": "1557.T",
@@ -14,6 +14,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "様子見",
+      "verdict_reason": "押し目が浅い",
       "signal": "dip",
       "hit_count": 1,
       "hits": [
@@ -33,6 +35,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -50,6 +54,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "様子見",
+      "verdict_reason": "押し目が浅い",
       "signal": "dip",
       "hit_count": 1,
       "hits": [
@@ -69,6 +75,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "様子見",
+      "verdict_reason": "押し目が浅い",
       "signal": "dip",
       "hit_count": 1,
       "hits": [
@@ -88,6 +96,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -105,6 +115,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 3,
       "hits": [
@@ -126,6 +138,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -143,6 +157,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -160,6 +176,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -177,6 +195,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -194,6 +214,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -211,6 +233,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -228,6 +252,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
       "signal": "none",
       "hit_count": 0,
       "hits": []
@@ -245,6 +271,8 @@
       "high_volatility": false,
       "leveraged": false,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 3,
       "hits": [
@@ -266,6 +294,8 @@
       "high_volatility": true,
       "leveraged": true,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 3,
       "hits": [
@@ -287,6 +317,8 @@
       "high_volatility": true,
       "leveraged": true,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 3,
       "hits": [
@@ -298,45 +330,49 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 47694.48,
-      "rsi14": 26.59,
-      "cci14": -78.39,
+      "price": 48244.61,
+      "rsi14": 28.6,
+      "cci14": -61.65,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -29.6,
-      "ma200_deviation_pct": -32.26,
-      "drawdown_from_1y_high_pct": -44.93,
+      "ma50_deviation_pct": -28.05,
+      "ma200_deviation_pct": -31.34,
+      "drawdown_from_1y_high_pct": -44.29,
       "high_volatility": true,
       "leveraged": false,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(26.6)が35以下で売られすぎ",
-        "50日線より-29.6%下",
-        "200日線より-32.3%下",
-        "1年高値から-44.9%下落"
+        "RSI(28.6)が35以下で売られすぎ",
+        "50日線より-28.0%下",
+        "200日線より-31.3%下",
+        "1年高値から-44.3%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1418.54,
-      "rsi14": 27.92,
-      "cci14": -90.66,
+      "price": 1438.76,
+      "rsi14": 29.55,
+      "cci14": -72.47,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -27.26,
-      "ma200_deviation_pct": -31.51,
-      "drawdown_from_1y_high_pct": -48.91,
+      "ma50_deviation_pct": -25.46,
+      "ma200_deviation_pct": -30.43,
+      "drawdown_from_1y_high_pct": -48.18,
       "high_volatility": true,
       "leveraged": false,
       "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(27.9)が35以下で売られすぎ",
-        "50日線より-27.3%下",
-        "200日線より-31.5%下",
-        "1年高値から-48.9%下落"
+        "RSI(29.5)が35以下で売られすぎ",
+        "50日線より-25.5%下",
+        "200日線より-30.4%下",
+        "1年高値から-48.2%下落"
       ]
     }
   ],
