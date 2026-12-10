@@ -138,6 +138,17 @@
     vertical-align:middle;
   }
   .tag.lev{ background:#FBEAE3; color:var(--strong); }
+  .tag.play{ background:#E0EFE8; color:#2F6B4F; font-weight:700; }
+  .play-banner{
+    margin-top:10px;
+    background:#E0EFE8;
+    border:1px solid #B9D8C4;
+    color:#2F6B4F;
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:0.8rem;
+    font-weight:700;
+  }
   .stats{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -248,6 +259,7 @@
 <div class="note">
   このアプリは<strong>毎朝7:30頃に、前日終値で確定判定</strong>した結果です。平日22:30の投資スレッドのチェックは、当日の暫定価格で早めに見る役割なので、同じ日でも結論が少しずれることがあります。
   バッジは、該当した指標の数と200日線との位置で「買い時寄り」「様子見（下げ止まり待ち／押し目が浅い）」「平常」に分けています。どれもスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL・SOXL）は、CCIの基準だけ -150 に厳しくしています。市場全体のパニック度は、VIXで下の枠に別表示しています。
+  SPXL・SOXLには別ルールの「遊び枠」があり、高値比でSPXLは-60%以下、SOXLは-85%以下になると、カードに「遊び枠：買いゾーン」と併記します。メインのバッジとは別の物差しなので、「様子見（下げ止まり待ち）」と「遊び枠：買いゾーン」は同時に付くことがあります。
 </div>
 
 <div class="market" id="market-panel" style="display:none;"></div>
@@ -452,6 +464,10 @@ function renderSignals(data){
     let tags = "";
     if(r.leveraged) tags += `<span class="tag lev">3倍レバレッジ</span>`;
     else if(r.high_volatility) tags += `<span class="tag">値動き大</span>`;
+    let playHtml = "";
+    if(r.play_zone){
+      playHtml = `<div class="play-banner">遊び枠では買いゾーンです（1年高値比 ${r.drawdown_from_1y_high_pct ?? "-"}%／基準 ${r.play_zone_threshold ?? "-"}%以下）。メイン判定とは別のルールです。</div>`;
+    }
     let hitsHtml = "";
     if(r.hits && r.hits.length){
       hitsHtml = `<ul class="hits">${r.hits.map(x=>`<li>${x}</li>`).join("")}</ul>`;
@@ -473,6 +489,7 @@ function renderSignals(data){
           <div class="name">${r.hit_count ?? 0} / 5指標に該当</div>
         </div>
       </div>
+      ${playHtml}
       <div class="stats">
         <div>1年高値比<span>${r.drawdown_from_1y_high_pct ?? "-"}%</span></div>
         <div>50MA乖離<span>${r.ma50_deviation_pct ?? "-"}%</span></div>

@@ -49,6 +49,10 @@ SYMBOL_ALIASES = {
 HIGH_VOLATILITY_SYMBOLS = {"BTC-USD", "ETH-USD", "SPXL", "SOXL"}
 LEVERAGED_SYMBOLS = {"SPXL", "SOXL"}
 
+# レバレッジ遊び枠の買いゾーン(2026-12-10決定)。メインの5指標とは別の物差しで、
+# 1年高値からの下落率がこの深さに達したら「遊び枠:買いゾーン」を併記する。
+PLAY_ZONE_DRAWDOWN = {"SPXL": -60, "SOXL": -85}
+
 CCI_THRESHOLD_NORMAL = -100
 CCI_THRESHOLD_HIGH_VOL = -150
 
@@ -172,6 +176,12 @@ def analyze_ticker(symbol: str, name: str):
         "drawdown_from_1y_high_pct": round(float(drawdown_pct), 2) if drawdown_pct is not None else None,
         "high_volatility": high_vol,
         "leveraged": fetch_symbol in LEVERAGED_SYMBOLS,
+        "play_zone": bool(
+            fetch_symbol in PLAY_ZONE_DRAWDOWN
+            and drawdown_pct is not None
+            and drawdown_pct <= PLAY_ZONE_DRAWDOWN[fetch_symbol]
+        ),
+        "play_zone_threshold": PLAY_ZONE_DRAWDOWN.get(fetch_symbol),
         "trend_label": trend_label,
         "verdict": verdict,
         "verdict_reason": verdict_reason,
@@ -218,8 +228,12 @@ def fetch_market_panic():
 
 def _sanitize(obj):
     """NaN/Infinityなど非JSON準拠の値を再帰的にNoneへ置換する(壊れたJSON出力を防ぐ安全策)。"""
-    if isinstance(obj, float):
-        return obj if np.isfinite(obj) else None
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, (float, np.floating)):
+        return float(obj) if np.isfinite(obj) else None
     if isinstance(obj, dict):
         return {k: _sanitize(v) for k, v in obj.items()}
     if isinstance(obj, list):
