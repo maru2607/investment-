@@ -56,6 +56,20 @@
     color:var(--text);
     margin-bottom:16px;
   }
+  .market{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:0.85rem;
+    margin-bottom:16px;
+    background:var(--surface);
+  }
+  .market .m-label{ font-weight:700; font-size:1rem; }
+  .market.calm{ background:#EFF4EC; }
+  .market.watch{ background:var(--dip-bg); }
+  .market.alert{ background:#F9E3D3; }
+  .market.panic{ background:var(--strong-bg); }
+  .market .m-sub{ color:var(--muted); font-size:0.75rem; margin-top:2px; }
   section{
     background:var(--surface);
     border:1px solid var(--line);
@@ -233,8 +247,10 @@
 
 <div class="note">
   このアプリは<strong>毎朝7:30頃に、前日終値で確定判定</strong>した結果です。平日22:30の投資スレッドのチェックは、当日の暫定価格で早めに見る役割なので、同じ日でも結論が少しずれることがあります。
-  バッジは、該当した指標の数と200日線との位置で「買い時寄り」「様子見（下げ止まり待ち／押し目が浅い）」「平常」に分けています。どれもスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL・SOXL）は、CCIの基準だけ -150 に厳しくしています。
+  バッジは、該当した指標の数と200日線との位置で「買い時寄り」「様子見（下げ止まり待ち／押し目が浅い）」「平常」に分けています。どれもスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL・SOXL）は、CCIの基準だけ -150 に厳しくしています。市場全体のパニック度は、VIXで下の枠に別表示しています。
 </div>
+
+<div class="market" id="market-panel" style="display:none;"></div>
 
 <section>
   <div class="section-head">
@@ -296,6 +312,7 @@
 const SIGNALS_URL = "signals.json?t=" + Date.now();
 const els = {
   updated: document.getElementById("updated"),
+  marketPanel: document.getElementById("market-panel"),
   signalsList: document.getElementById("signals-list"),
   watchList: document.getElementById("watch-list"),
   newSymbol: document.getElementById("new-symbol"),
@@ -406,7 +423,19 @@ function verdictRank(r){
   return 3;
 }
 
+function renderMarket(m){
+  if(!m || m.vix == null){
+    els.marketPanel.style.display = "none";
+    return;
+  }
+  const cls = m.panic_label === "パニック" ? "panic" : m.panic_label === "警戒" ? "alert" : m.panic_label === "やや警戒" ? "watch" : "calm";
+  els.marketPanel.className = "market " + cls;
+  els.marketPanel.style.display = "";
+  els.marketPanel.innerHTML = `<div>市場のパニック度: <span class="m-label">${m.panic_label}</span>（VIX ${m.vix}）</div><div class="m-sub">VIXは米国市場全体の不安度です（20未満=平常、20〜30=やや警戒、30〜40=警戒、40以上=パニック）。${m.vix_date} の終値ベース。個別銘柄の買い条件ではなく、背景の目安です。</div>`;
+}
+
 function renderSignals(data){
+  renderMarket(data.market);
   els.updated.textContent = "最終更新: " + new Date(data.updated_at).toLocaleString("ja-JP");
   els.signalsList.innerHTML = "";
   const sorted = [...data.results].sort((a, b) => verdictRank(a) - verdictRank(b) || ((b.hit_count || 0) - (a.hit_count || 0)));

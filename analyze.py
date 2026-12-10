@@ -19,6 +19,7 @@ GitHub Actions から定期実行されることを想定。
 
 import json
 import os
+import time
 import datetime
 from pathlib import Path
 
@@ -180,6 +181,41 @@ def analyze_ticker(symbol: str, name: str):
     }
 
 
+def fetch_market_panic():
+    """市場全体のパニック度を VIX の直近終値で取得する(2026-12-10追加)。
+
+    VIX は米国市場全体の不安度を見る背景情報で、個別銘柄の判定には使わない。
+    取得に失敗しても本体の判定は止めず、None を返す。
+    区分: 20未満=平常 / 20〜30=やや警戒 / 30〜40=警戒 / 40以上=パニック。
+    """
+    for _ in range(3):
+        try:
+            df = yf.download("^VIX", period="5d", interval="1d", progress=False, auto_adjust=False)
+            if df is not None and not df.empty:
+                if isinstance(df.columns, pd.MultiIndex):
+                    df.columns = df.columns.get_level_values(0)
+                close = df["Close"].dropna()
+                if len(close):
+                    vix = float(close.iloc[-1])
+                    if vix < 20:
+                        label = "平常"
+                    elif vix < 30:
+                        label = "やや警戒"
+                    elif vix < 40:
+                        label = "警戒"
+                    else:
+                        label = "パニック"
+                    return {
+                        "vix": round(vix, 1),
+                        "vix_date": str(close.index[-1].date()),
+                        "panic_label": label,
+                    }
+        except Exception:
+            pass
+        time.sleep(3)
+    return None
+
+
 def _sanitize(obj):
     """NaN/Infinityなど非JSON準拠の値を再帰的にNoneへ置換する(壊れたJSON出力を防ぐ安全策)。"""
     if isinstance(obj, float):
@@ -203,6 +239,7 @@ def main():
 
     output = {
         "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+        "market": fetch_market_panic(),
         "results": results,
         "has_active_signal": any(r.get("signal") in ("dip", "strong") for r in results),
     }
