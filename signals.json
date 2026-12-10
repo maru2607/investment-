@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T09:51:34.235599Z",
+  "updated_at": "2026-12-10T10:42:35.791913Z",
   "market": {
-    "vix": 21.6,
+    "vix": 21.4,
     "vix_date": "2026-12-10",
     "panic_label": "やや警戒"
   },
@@ -10,11 +10,11 @@
       "symbol": "1557.T",
       "name": "SPDR S&P500 ETF(東証)",
       "price": 115500.0,
-      "rsi14": 40.83,
-      "cci14": -43.2,
+      "rsi14": 40.7,
+      "cci14": -38.25,
       "cci_threshold": -100,
-      "ma50_deviation_pct": -3.42,
-      "ma200_deviation_pct": -0.63,
+      "ma50_deviation_pct": -3.33,
+      "ma200_deviation_pct": -0.68,
       "drawdown_from_1y_high_pct": -6.62,
       "high_volatility": false,
       "leveraged": false,
@@ -26,7 +26,7 @@
       "signal": "dip",
       "hit_count": 1,
       "hits": [
-        "50日線より-3.4%下"
+        "50日線より-3.3%下"
       ]
     },
     {
@@ -364,13 +364,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 47858.14,
-      "rsi14": 31.3,
-      "cci14": -47.83,
+      "price": 47851.64,
+      "rsi14": 31.29,
+      "cci14": -47.85,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -27.89,
-      "ma200_deviation_pct": -31.76,
-      "drawdown_from_1y_high_pct": -44.74,
+      "ma50_deviation_pct": -27.9,
+      "ma200_deviation_pct": -31.77,
+      "drawdown_from_1y_high_pct": -44.75,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -390,13 +390,13 @@
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1460.6,
-      "rsi14": 34.26,
-      "cci14": -42.55,
+      "price": 1465.7,
+      "rsi14": 34.52,
+      "cci14": -41.62,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -23.58,
-      "ma200_deviation_pct": -29.27,
-      "drawdown_from_1y_high_pct": -47.39,
+      "ma50_deviation_pct": -23.32,
+      "ma200_deviation_pct": -29.03,
+      "drawdown_from_1y_high_pct": -47.21,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -407,10 +407,10 @@
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(34.3)が35以下で売られすぎ",
-        "50日線より-23.6%下",
-        "200日線より-29.3%下",
-        "1年高値から-47.4%下落"
+        "RSI(34.5)が35以下で売られすぎ",
+        "50日線より-23.3%下",
+        "200日線より-29.0%下",
+        "1年高値から-47.2%下落"
       ]
     }
   ],
