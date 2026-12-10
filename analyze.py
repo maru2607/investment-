@@ -98,6 +98,15 @@ def analyze_ticker(symbol: str, name: str):
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
 
+    # 場中・日付跨ぎで Close が NaN の未確定バーが混ざることがあるため除去する
+    df = df.dropna(subset=["Close"])
+    if len(df) < 260:
+        return {
+            "symbol": symbol,
+            "name": name,
+            "error": "十分な価格データを取得できませんでした",
+        }
+
     close = df["Close"]
     high = df["High"]
     low = df["Low"]
@@ -241,14 +250,27 @@ def _sanitize(obj):
     return obj
 
 
+def load_previous_results():
+    """前回の signals.json から銘柄ごとの結果を読む(取得失敗時のフォールバック用)。"""
+    try:
+        prev = json.loads(SIGNALS_PATH.read_text(encoding="utf-8"))
+        return {r["symbol"]: r for r in prev.get("results", []) if "error" not in r}
+    except Exception:
+        return {}
+
+
 def main():
     watchlist = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
+    previous = load_previous_results()
     results = []
     for item in watchlist["tickers"]:
         try:
             result = analyze_ticker(item["symbol"], item.get("name", item["symbol"]))
         except Exception as e:
             result = {"symbol": item["symbol"], "name": item.get("name"), "error": str(e)}
+        # 15分ごとの更新では一時的な取得失敗があり得るため、前回の正常値を引き継ぐ
+        if "error" in result and item["symbol"] in previous:
+            result = {**previous[item["symbol"]], "stale": True}
         results.append(result)
 
     output = {
