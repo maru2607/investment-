@@ -49,9 +49,10 @@ SYMBOL_ALIASES = {
 HIGH_VOLATILITY_SYMBOLS = {"BTC-USD", "ETH-USD", "SPXL", "SOXL"}
 LEVERAGED_SYMBOLS = {"SPXL", "SOXL"}
 
-# レバレッジ遊び枠の買いゾーン(2026-12-10決定)。メインの5指標とは別の物差しで、
+# レバレッジ遊び枠の買いゾーン。メインの5指標とは別の物差しで、
 # 1年高値からの下落率がこの深さに達したら「遊び枠:買いゾーン」を併記する。
-PLAY_ZONE_DRAWDOWN = {"SPXL": -60, "SOXL": -85}
+# SOXLは半導体約30社に限定されるため安心基準の対象外とし、2026-12-11に除外した。
+PLAY_ZONE_DRAWDOWN = {"SPXL": -60}
 
 CCI_THRESHOLD_NORMAL = -100
 CCI_THRESHOLD_HIGH_VOL = -150
