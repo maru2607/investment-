@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11T11:44:28.541660Z",
+  "updated_at": "2026-12-11T12:47:03.988592Z",
   "market": {
-    "vix": 25.7,
+    "vix": 25.3,
     "vix_date": "2026-12-11",
     "panic_label": "やや警戒"
   },
@@ -99,6 +99,27 @@
       "hits": [
         "50日線より-5.4%下"
       ]
+    },
+    {
+      "symbol": "VGK",
+      "name": "Vanguard FTSE Europe ETF(欧州株)",
+      "price": 84.17,
+      "rsi14": 39.05,
+      "cci14": -49.32,
+      "cci_threshold": -100,
+      "ma50_deviation_pct": -2.96,
+      "ma200_deviation_pct": -3.3,
+      "drawdown_from_1y_high_pct": -9.45,
+      "high_volatility": false,
+      "leveraged": false,
+      "play_zone": false,
+      "play_zone_threshold": null,
+      "trend_label": "長期トレンドを維持した押し目",
+      "verdict": "平常",
+      "verdict_reason": null,
+      "signal": "none",
+      "hit_count": 0,
+      "hits": []
     },
     {
       "symbol": "AGG",
@@ -378,13 +399,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 46874.91,
-      "rsi14": 30.17,
-      "cci14": -58.03,
+      "price": 46649.0,
+      "rsi14": 29.9,
+      "cci14": -58.78,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -28.61,
-      "ma200_deviation_pct": -33.01,
-      "drawdown_from_1y_high_pct": -45.87,
+      "ma50_deviation_pct": -28.95,
+      "ma200_deviation_pct": -33.34,
+      "drawdown_from_1y_high_pct": -46.13,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -395,22 +416,22 @@
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(30.2)が35以下で売られすぎ",
-        "50日線より-28.6%下",
-        "200日線より-33.0%下",
-        "1年高値から-45.9%下落"
+        "RSI(29.9)が35以下で売られすぎ",
+        "50日線より-29.0%下",
+        "200日線より-33.3%下",
+        "1年高値から-46.1%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1458.52,
-      "rsi14": 34.7,
-      "cci14": -48.34,
+      "price": 1447.43,
+      "rsi14": 33.6,
+      "cci14": -50.46,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -22.93,
-      "ma200_deviation_pct": -29.26,
-      "drawdown_from_1y_high_pct": -47.47,
+      "ma50_deviation_pct": -23.51,
+      "ma200_deviation_pct": -29.8,
+      "drawdown_from_1y_high_pct": -47.87,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -421,10 +442,10 @@
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(34.7)が35以下で売られすぎ",
-        "50日線より-22.9%下",
-        "200日線より-29.3%下",
-        "1年高値から-47.5%下落"
+        "RSI(33.6)が35以下で売られすぎ",
+        "50日線より-23.5%下",
+        "200日線より-29.8%下",
+        "1年高値から-47.9%下落"
       ]
     }
   ],
