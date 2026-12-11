@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T00:28:19.440503Z",
+  "updated_at": "2026-12-11T11:44:28.541660Z",
   "market": {
-    "vix": 26.2,
-    "vix_date": "2026-12-10",
+    "vix": 25.7,
+    "vix_date": "2026-12-11",
     "panic_label": "やや警戒"
   },
   "results": [
     {
       "symbol": "1557.T",
       "name": "SPDR S&P500 ETF(東証)",
-      "price": 113550.0,
-      "rsi14": 35.42,
-      "cci14": -146.11,
+      "price": 113100.0,
+      "rsi14": 33.99,
+      "cci14": -184.17,
       "cci_threshold": -100,
-      "ma50_deviation_pct": -4.93,
-      "ma200_deviation_pct": -2.35,
-      "drawdown_from_1y_high_pct": -8.2,
+      "ma50_deviation_pct": -5.22,
+      "ma200_deviation_pct": -2.78,
+      "drawdown_from_1y_high_pct": -8.56,
       "high_volatility": false,
       "leveraged": false,
       "play_zone": false,
@@ -24,22 +24,23 @@
       "verdict": "買い時寄り",
       "verdict_reason": "トレンド維持の押し目",
       "signal": "strong",
-      "hit_count": 2,
+      "hit_count": 3,
       "hits": [
-        "CCI(-146.1)が-100以下で売られすぎ",
-        "50日線より-4.9%下"
+        "RSI(34.0)が35以下で売られすぎ",
+        "CCI(-184.2)が-100以下で売られすぎ",
+        "50日線より-5.2%下"
       ]
     },
     {
       "symbol": "1306.T",
       "name": "TOPIX連動型ETF",
-      "price": 400.3,
-      "rsi14": 42.98,
-      "cci14": -37.75,
+      "price": 396.9,
+      "rsi14": 41.05,
+      "cci14": -73.86,
       "cci_threshold": -100,
-      "ma50_deviation_pct": -3.7,
-      "ma200_deviation_pct": -1.18,
-      "drawdown_from_1y_high_pct": -9.11,
+      "ma50_deviation_pct": -4.43,
+      "ma200_deviation_pct": -2.04,
+      "drawdown_from_1y_high_pct": -9.88,
       "high_volatility": false,
       "leveraged": false,
       "play_zone": false,
@@ -50,7 +51,7 @@
       "signal": "dip",
       "hit_count": 1,
       "hits": [
-        "50日線より-3.7%下"
+        "50日線より-4.4%下"
       ]
     },
     {
@@ -104,7 +105,7 @@
       "name": "",
       "price": 96.09,
       "rsi14": 60.46,
-      "cci14": 78.07,
+      "cci14": 77.67,
       "cci_threshold": -100,
       "ma50_deviation_pct": 1.02,
       "ma200_deviation_pct": 0.13,
@@ -171,30 +172,32 @@
     {
       "symbol": "1489.T",
       "name": "",
-      "price": 3468.0,
-      "rsi14": 45.26,
-      "cci14": -53.27,
+      "price": 3430.0,
+      "rsi14": 41.0,
+      "cci14": -103.1,
       "cci_threshold": -100,
-      "ma50_deviation_pct": -0.9,
-      "ma200_deviation_pct": 4.95,
-      "drawdown_from_1y_high_pct": -3.66,
+      "ma50_deviation_pct": -1.99,
+      "ma200_deviation_pct": 3.75,
+      "drawdown_from_1y_high_pct": -4.71,
       "high_volatility": false,
       "leveraged": false,
       "play_zone": false,
       "play_zone_threshold": null,
       "trend_label": "長期トレンドを維持した押し目",
-      "verdict": "平常",
-      "verdict_reason": null,
-      "signal": "none",
-      "hit_count": 0,
-      "hits": []
+      "verdict": "様子見",
+      "verdict_reason": "押し目が浅い",
+      "signal": "dip",
+      "hit_count": 1,
+      "hits": [
+        "CCI(-103.1)が-100以下で売られすぎ"
+      ]
     },
     {
       "symbol": "VHT",
       "name": "",
       "price": 333.5,
       "rsi14": 44.27,
-      "cci14": -70.01,
+      "cci14": -69.98,
       "cci_threshold": -100,
       "ma50_deviation_pct": -0.23,
       "ma200_deviation_pct": 10.31,
@@ -215,7 +218,7 @@
       "name": "",
       "price": 156.64,
       "rsi14": 39.06,
-      "cci14": -55.29,
+      "cci14": -55.19,
       "cci_threshold": -100,
       "ma50_deviation_pct": -2.43,
       "ma200_deviation_pct": -0.47,
@@ -236,7 +239,7 @@
       "name": "",
       "price": 238.74,
       "rsi14": 38.75,
-      "cci14": -83.78,
+      "cci14": -83.7,
       "cci_threshold": -100,
       "ma50_deviation_pct": -2.06,
       "ma200_deviation_pct": 1.97,
@@ -278,7 +281,7 @@
       "name": "",
       "price": 47.93,
       "rsi14": 40.32,
-      "cci14": -118.92,
+      "cci14": -117.76,
       "cci_threshold": -100,
       "ma50_deviation_pct": -0.74,
       "ma200_deviation_pct": 1.48,
@@ -293,7 +296,7 @@
       "signal": "dip",
       "hit_count": 1,
       "hits": [
-        "CCI(-118.9)が-100以下で売られすぎ"
+        "CCI(-117.8)が-100以下で売られすぎ"
       ]
     },
     {
@@ -301,7 +304,7 @@
       "name": "",
       "price": 632.6,
       "rsi14": 40.1,
-      "cci14": -49.51,
+      "cci14": -49.53,
       "cci_threshold": -100,
       "ma50_deviation_pct": -8.42,
       "ma200_deviation_pct": -7.66,
@@ -325,12 +328,12 @@
       "symbol": "SPXL",
       "name": "",
       "price": 199.53,
-      "rsi14": 31.19,
-      "cci14": -168.72,
+      "rsi14": 33.74,
+      "cci14": -110.67,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -24.05,
-      "ma200_deviation_pct": -22.52,
-      "drawdown_from_1y_high_pct": -33.72,
+      "ma50_deviation_pct": -20.65,
+      "ma200_deviation_pct": -19.01,
+      "drawdown_from_1y_high_pct": -30.71,
       "high_volatility": true,
       "leveraged": true,
       "play_zone": false,
@@ -339,13 +342,12 @@
       "verdict": "様子見",
       "verdict_reason": "下げ止まり待ち",
       "signal": "strong",
-      "hit_count": 5,
+      "hit_count": 4,
       "hits": [
-        "RSI(31.2)が35以下で売られすぎ",
-        "CCI(-168.7)が-150以下で売られすぎ",
-        "50日線より-24.1%下",
-        "200日線より-22.5%下",
-        "1年高値から-33.7%下落"
+        "RSI(33.7)が35以下で売られすぎ",
+        "50日線より-20.7%下",
+        "200日線より-19.0%下",
+        "1年高値から-30.7%下落"
       ]
     },
     {
@@ -376,13 +378,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 46822.8,
-      "rsi14": 30.11,
-      "cci14": -64.35,
+      "price": 46874.91,
+      "rsi14": 30.17,
+      "cci14": -58.03,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -29.43,
-      "ma200_deviation_pct": -33.23,
-      "drawdown_from_1y_high_pct": -45.93,
+      "ma50_deviation_pct": -28.61,
+      "ma200_deviation_pct": -33.01,
+      "drawdown_from_1y_high_pct": -45.87,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -393,22 +395,22 @@
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(30.1)が35以下で売られすぎ",
-        "50日線より-29.4%下",
-        "200日線より-33.2%下",
+        "RSI(30.2)が35以下で売られすぎ",
+        "50日線より-28.6%下",
+        "200日線より-33.0%下",
         "1年高値から-45.9%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1448.06,
-      "rsi14": 33.63,
-      "cci14": -56.39,
+      "price": 1458.52,
+      "rsi14": 34.7,
+      "cci14": -48.34,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -24.23,
-      "ma200_deviation_pct": -29.88,
-      "drawdown_from_1y_high_pct": -47.85,
+      "ma50_deviation_pct": -22.93,
+      "ma200_deviation_pct": -29.26,
+      "drawdown_from_1y_high_pct": -47.47,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -419,10 +421,10 @@
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(33.6)が35以下で売られすぎ",
-        "50日線より-24.2%下",
-        "200日線より-29.9%下",
-        "1年高値から-47.8%下落"
+        "RSI(34.7)が35以下で売られすぎ",
+        "50日線より-22.9%下",
+        "200日線より-29.3%下",
+        "1年高値から-47.5%下落"
       ]
     }
   ],
