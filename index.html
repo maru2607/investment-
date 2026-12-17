@@ -252,14 +252,15 @@
 
 <header>
   <h1>ETF シグナル・ウォッチ</h1>
-  <div class="sub">RSI・CCI・50日線・200日線・1年高値からの下落率の5指標で、押し目を毎日自動チェック</div>
+  <div class="sub">5指標で押し目を自動チェック</div>
   <div class="updated" id="updated">読み込み中...</div>
 </header>
 
 <div class="note">
-  このアプリは<strong>米国市場の取引時間中は15分ごとに暫定値で更新</strong>され、毎朝7:30頃に前日終値で確定判定に差し替わります。場中の値は確定終値ではないため、同じ日でも結論が少しずれることがあります。
-  バッジは、該当した指標の数と200日線との位置で「買い時寄り」「様子見（下げ止まり待ち／押し目が浅い）」「平常」に分けています。どれもスポット買いの<strong>目安</strong>で、買い推奨ではありません。値動きの大きい銘柄（BTC・ETH・SPXL）は、CCIの基準だけ -150 に厳しくしています。市場全体のパニック度は、VIXで下の枠に別表示しています。
-  SPXLには別ルールの「遊び枠」があり、高値比で-60%以下になると、カードに「遊び枠：買いゾーン」と併記します。メインのバッジとは別の物差しなので、「様子見（下げ止まり待ち）」と「遊び枠：買いゾーン」は同時に付くことがあります。
+  米国市場中は<strong>15分ごとに暫定値</strong>、朝7:30頃に前日終値で確定。暫定値は日中変わります。<br>
+  判定（5指標）: RSI≤35／CCI≤-100（BTC・ETH・SPXLは≤-150）／50日線-3%以下／200日線-5%以下／1年高値-10%以下。<br>
+  買い時寄り＝2つ以上＋200日線-5%以内。様子見（下げ止まり待ち）＝該当あり＋200日線-5%超。様子見（押し目が浅い）＝1つだけ。平常＝該当なし。<strong>目安で、買い推奨ではありません。</strong><br>
+  SPXL遊び枠（別ルール）: 3倍レバレッジで長期保有向けではありません。1年高値-60%以下で半分、さらに-30%で残り。平均単価2倍／3倍／4倍で各1/3売却。ゾーン時はカードに表示し、メイン判定と同時につくことがあります。
 </div>
 
 <div class="market" id="market-panel" style="display:none;"></div>
@@ -270,7 +271,7 @@
     <a class="link-btn" href="https://github.com/maru2607/investment-/actions/workflows/daily.yml" target="_blank" rel="noopener">GitHubで手動更新</a>
   </div>
   <div id="signals-list">読み込み中...</div>
-  <div class="status-msg" id="refresh-status">手動で更新したいときは「GitHubで手動更新」から開いたページで「Run workflow」を押してください。実行後1〜3分ほどで結果が差し替わります（このページの再読み込みが必要です）。</div>
+  <div class="status-msg" id="refresh-status">手動更新: ボタン先で「Run workflow」→1〜3分後にこのページを再読み込み。</div>
 </section>
 
 <section>
@@ -288,17 +289,16 @@
   <details class="token-box">
     <summary>GitHub連携の設定(初回のみ)</summary>
     <div class="status-msg">
-      銘柄を追加/削除するには、この端末に GitHub の Personal Access Token を保存する必要があります。
-      トークンはこの端末のブラウザ内(localStorage)にのみ保存され、GitHub APIへの認証にのみ使われます。
+銘柄の追加/削除に必要。トークンはこの端末内(localStorage)にのみ保存されます。
     </div>
     <ol>
-      <li>GitHub の Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> で新しいトークンを作る</li>
-      <li>Repository access は <strong>Only select repositories</strong> で、このリポジトリ(investment-)だけを選ぶ</li>
-      <li>Permissions は <strong>Contents: Read and write</strong> の1つだけにする(手動更新はGitHubのページから行うので、トークンにActions権限は不要です)</li>
-      <li>発行されたトークンを下の欄に貼って保存する</li>
+      <li>GitHub Settings → Developer settings → <strong>Fine-grained tokens</strong> で作成</li>
+      <li>Repository access: <strong>Only select repositories</strong> で investment- のみ</li>
+      <li>Permissions: <strong>Contents: Read and write</strong> のみ（Actions権限は不要）</li>
+      <li>下の欄に貼って保存</li>
     </ol>
     <div class="status-msg">
-      ※ 古い形式のトークン(classic、repo権限)は全リポジトリに効いてしまうので使わないでください。fine-grained でこのリポジトリだけに絞るのが安全です。
+      ※ classic（repo権限）は全リポジトリに効くので使わないでください。
     </div>
     <div class="row" style="margin-top:8px;">
       <input type="text" id="gh-owner" placeholder="GitHubユーザー名">
@@ -314,8 +314,7 @@
     </div>
     <div class="status-msg" id="test-status"></div>
     <div class="status-msg" style="margin-top:6px;">
-      ※ 保存後にトークン欄が空に戻るのは仕様です(画面に表示され続けないようにするため)。
-      本当に保存されているかは上の「接続テスト」で確認できます。
+※ 保存後、欄は空に戻ります。保存確認は「接続テスト」で。
     </div>
   </details>
 </section>
@@ -378,7 +377,7 @@ els.testConnBtn.addEventListener("click", async () => {
   els.testStatus.textContent = "確認中...";
   const cfg = loadConfig();
   if(!cfg.owner || !cfg.repo || !cfg.token){
-    els.testStatus.textContent = "ユーザー名・リポジトリ名・トークンをすべて保存してから試してください。";
+    els.testStatus.textContent = "設定をすべて保存してから試してください。";
     return;
   }
   try{
@@ -389,13 +388,13 @@ els.testConnBtn.addEventListener("click", async () => {
       },
     });
     if(res.ok){
-      els.testStatus.textContent = "OK: 認証成功。watchlist.json への書き込み権限があります。";
+      els.testStatus.textContent = "OK: 認証成功。";
     }else if(res.status === 401){
-      els.testStatus.textContent = "エラー(401): トークンが無効です。再発行して保存し直してください。";
+      els.testStatus.textContent = "エラー(401): トークンが無効です。";
     }else if(res.status === 404){
-      els.testStatus.textContent = "エラー(404): ユーザー名/リポジトリ名が間違っているか、watchlist.json が見つかりません。";
+      els.testStatus.textContent = "エラー(404): 設定またはwatchlist.jsonを確認してください。";
     }else if(res.status === 403){
-      els.testStatus.textContent = "エラー(403): トークンの権限(Contents: Read and write)が不足している可能性があります。";
+      els.testStatus.textContent = "エラー(403): Contents権限を確認してください。";
     }else{
       els.testStatus.textContent = `エラー(${res.status}): 設定を確認してください。`;
     }
@@ -412,7 +411,7 @@ async function fetchSignals(){
     const data = await res.json();
     renderSignals(data);
   }catch(e){
-    els.signalsList.textContent = "signals.json をまだ取得できません(初回のActions実行後に表示されます)。";
+    els.signalsList.textContent = "データを取得できません。";
     els.updated.textContent = "";
   }
 }
@@ -443,7 +442,7 @@ function renderMarket(m){
   const cls = m.panic_label === "パニック" ? "panic" : m.panic_label === "警戒" ? "alert" : m.panic_label === "やや警戒" ? "watch" : "calm";
   els.marketPanel.className = "market " + cls;
   els.marketPanel.style.display = "";
-  els.marketPanel.innerHTML = `<div>市場のパニック度: <span class="m-label">${m.panic_label}</span>（VIX ${m.vix}）</div><div class="m-sub">VIXは米国市場全体の不安度です（20未満=平常、20〜30=やや警戒、30〜40=警戒、40以上=パニック）。${m.vix_date} の終値ベース。個別銘柄の買い条件ではなく、背景の目安です。</div>`;
+  els.marketPanel.innerHTML = `<div>市場のパニック度: <span class="m-label">${m.panic_label}</span>（VIX ${m.vix}）</div><div class="m-sub">米国市場全体の不安度（${m.vix_date}終値）。20未満=平常／20〜30=やや警戒／30〜40=警戒／40以上=パニック。買い条件ではなく背景です。</div>`;
 }
 
 function renderSignals(data){
@@ -466,7 +465,7 @@ function renderSignals(data){
     else if(r.high_volatility) tags += `<span class="tag">値動き大</span>`;
     let playHtml = "";
     if(r.play_zone){
-      playHtml = `<div class="play-banner">遊び枠では買いゾーンです（1年高値比 ${r.drawdown_from_1y_high_pct ?? "-"}%／基準 ${r.play_zone_threshold ?? "-"}%以下）。メイン判定とは別のルールです。</div>`;
+      playHtml = `<div class="play-banner">遊び枠：買いゾーン（1年高値比 ${r.drawdown_from_1y_high_pct ?? "-"}%／基準 ${r.play_zone_threshold ?? "-"}%以下）。別ルールです。</div>`;
     }
     let hitsHtml = "";
     if(r.hits && r.hits.length){
@@ -507,7 +506,7 @@ function renderSignals(data){
 async function ghApiRequest(path, options={}){
   const cfg = loadConfig();
   if(!cfg.owner || !cfg.repo || !cfg.token){
-    alert("先に「GitHub連携の設定」でユーザー名・リポジトリ名・トークンを保存してください。");
+    alert("先にGitHub連携の設定を保存してください。");
     throw new Error("missing config");
   }
   const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
@@ -539,7 +538,7 @@ async function loadWatchlist(){
     }
     renderWatchlist(watchlist);
   }catch(e){
-    els.watchList.textContent = "watchlist.json を読み込めませんでした。";
+    els.watchList.textContent = "銘柄を読み込めませんでした。";
   }
 }
 
@@ -591,10 +590,10 @@ els.addBtn.addEventListener("click", async () => {
     els.newSymbol.value = "";
     els.newName.value = "";
     await loadWatchlist();
-    alert(`${symbol} を追加しました。次回のActions実行(最大24時間以内、または手動実行)でシグナルに反映されます。`);
+    alert(`${symbol} を追加しました。次回更新で反映されます。`);
   }catch(e){
     if(String(e.message).includes("409")){
-      alert("追加に失敗しました(他の変更と競合しました)。もう一度「追加」を押してください。");
+      alert("競合しました。もう一度「追加」を押してください。");
     }else{
       alert("追加に失敗しました: " + e.message);
     }
@@ -605,7 +604,7 @@ els.addBtn.addEventListener("click", async () => {
 });
 
 async function removeTicker(idx){
-  if(!confirm("この銘柄をウォッチリストから削除しますか?")) return;
+  if(!confirm("この銘柄を削除しますか?")) return;
   try{
     const { data: wl, sha } = await getCurrentWatchlistFromApi();
     wl.tickers.splice(idx, 1);
@@ -613,7 +612,7 @@ async function removeTicker(idx){
     await loadWatchlist();
   }catch(e){
     if(String(e.message).includes("409")){
-      alert("削除に失敗しました(他の変更と競合しました)。もう一度お試しください。");
+      alert("競合しました。もう一度お試しください。");
     }else{
       alert("削除に失敗しました: " + e.message);
     }
