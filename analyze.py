@@ -11,7 +11,8 @@ watchlist.json に登録された銘柄について、平日22:30のシグナル
 - 200日移動平均線からの乖離が -5% 以下
 - 過去1年(252営業日)高値からの下落率が -10% 以下
 
-該当 2つ以上 = 「強めの押し目」、1つ = 「押し目」、0 = 「押し目なし」。
+表示ラベルは該当数と200日線位置で決める。暴落時だけ出る「暴落買い時」
+(1年高値-20%以下＋200日線-10%以下＋RSI≤35かCCI閾値以下)を最優先する。
 これはスポット買いの目安であり、買い推奨ではない。
 
 GitHub Actions から定期実行されることを想定。
@@ -61,6 +62,11 @@ RSI_THRESHOLD = 35
 MA50_DEV_THRESHOLD = -3
 MA200_DEV_THRESHOLD = -5
 DRAWDOWN_THRESHOLD = -10
+
+# 暴落買い時(2026-12-17追加)。コロナ級の下落でだけ出る、まれな判定。
+# 通常の「買い時寄り」は200日線-5%以内が条件のため暴落では出ないので、別枠で持つ。
+CRASH_DRAWDOWN_THRESHOLD = -20
+CRASH_MA200_DEV_THRESHOLD = -10
 
 
 def calc_rsi(close: pd.Series, period: int = 14) -> pd.Series:
@@ -161,7 +167,18 @@ def analyze_ticker(symbol: str, name: str):
 
     # 判断寄りの表示ラベル(2026-12-09追加)。該当指標の数と200日線の位置で決める。
     # 「買い時寄り」もスポット買いの目安であり、買い推奨ではない。
-    if hit_count == 0:
+    # 暴落買い時は他の判定より優先する。CCIは銘柄ごとの既存閾値を使う。
+    crash_buy = (
+        drawdown_pct is not None
+        and drawdown_pct <= CRASH_DRAWDOWN_THRESHOLD
+        and ma200_dev_pct is not None
+        and ma200_dev_pct <= CRASH_MA200_DEV_THRESHOLD
+        and ((pd.notna(rsi) and rsi <= RSI_THRESHOLD) or (pd.notna(cci) and cci <= cci_threshold))
+    )
+    if crash_buy:
+        verdict = "暴落買い時"
+        verdict_reason = "コロナ級の下落"
+    elif hit_count == 0:
         verdict = "平常"
         verdict_reason = None
     elif ma200_dev_pct is not None and ma200_dev_pct <= MA200_DEV_THRESHOLD:

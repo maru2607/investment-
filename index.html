@@ -124,6 +124,7 @@
     letter-spacing:0.05em;
     white-space:nowrap;
   }
+  .badge.crash{ background:var(--strong); color:#FFFFFF; }
   .badge.strong{ background:var(--strong-bg); color:var(--strong); }
   .badge.dip{ background:var(--dip-bg); color:var(--dip); }
   .badge.none{ background:var(--none-bg); color:var(--none); }
@@ -260,7 +261,8 @@
   米国市場中は<strong>15分ごとに暫定値</strong>、朝7:30頃に前日終値で確定。暫定値は日中変わります。<br>
   判定（5指標）: RSI≤35／CCI≤-100（BTC・ETH・SPXLは≤-150）／50日線-3%以下／200日線-5%以下／1年高値-10%以下。<br>
   買い時寄り＝2つ以上＋200日線-5%以内。様子見（下げ止まり待ち）＝該当あり＋200日線-5%超。様子見（押し目が浅い）＝1つだけ。平常＝該当なし。<strong>目安で、買い推奨ではありません。</strong><br>
-  SPXL遊び枠（別ルール）: 3倍レバレッジで長期保有向けではありません。1年高値-60%以下で半分、さらに-30%で残り。平均単価2倍／3倍／4倍で各1/3売却。ゾーン時はカードに表示し、メイン判定と同時につくことがあります。
+  暴落買い時＝1年高値-20%以下＋200日線-10%以下＋RSI≤35かCCI閾値以下。コロナ級の下落でだけ出る、株式ETF向けの目安です。<br>
+  SPXL遊び枠（別ルール優先）: 3倍レバレッジで長期保有向けではありません。1年高値-60%以下で半分、さらに-30%で残り。平均単価2倍／3倍／4倍で各1/3売却。ゾーン時はカードに表示し、メイン判定と同時につくことがあります。
 </div>
 
 <div class="market" id="market-panel" style="display:none;"></div>
@@ -417,6 +419,7 @@ async function fetchSignals(){
 }
 
 function badgeLabel(r){
+  if(r.verdict === "暴落買い時") return "暴落買い時";
   if(r.verdict === "買い時寄り") return "買い時寄り";
   if(r.verdict === "様子見") return r.verdict_reason ? `様子見（${r.verdict_reason}）` : "様子見";
   if(r.verdict === "平常") return "平常";
@@ -427,11 +430,12 @@ function badgeLabel(r){
 }
 
 function verdictRank(r){
-  if(r.error) return 4;
-  if(r.verdict === "買い時寄り") return 0;
-  if(r.verdict === "様子見" && r.verdict_reason === "下げ止まり待ち") return 1;
-  if(r.verdict === "様子見") return 2;
-  return 3;
+  if(r.error) return 5;
+  if(r.verdict === "暴落買い時") return 0;
+  if(r.verdict === "買い時寄り") return 1;
+  if(r.verdict === "様子見" && r.verdict_reason === "下げ止まり待ち") return 2;
+  if(r.verdict === "様子見") return 3;
+  return 4;
 }
 
 function renderMarket(m){
@@ -459,13 +463,15 @@ function renderSignals(data){
       els.signalsList.appendChild(card);
       return;
     }
-    const badgeClass = r.verdict === "買い時寄り" ? "strong" : r.verdict === "様子見" ? "dip" : r.verdict === "平常" ? "none" : r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
+    const badgeClass = r.verdict === "暴落買い時" ? "crash" : r.verdict === "買い時寄り" ? "strong" : r.verdict === "様子見" ? "dip" : r.verdict === "平常" ? "none" : r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
     let tags = "";
     if(r.leveraged) tags += `<span class="tag lev">3倍レバレッジ</span>`;
     else if(r.high_volatility) tags += `<span class="tag">値動き大</span>`;
     let playHtml = "";
     if(r.play_zone){
       playHtml = `<div class="play-banner">遊び枠：買いゾーン（1年高値比 ${r.drawdown_from_1y_high_pct ?? "-"}%／基準 ${r.play_zone_threshold ?? "-"}%以下）。別ルールです。</div>`;
+    }else if(r.leveraged && r.verdict === "暴落買い時"){
+      playHtml = `<div class="trend">SPXLは3倍レバレッジ。暴落買い時でも遊び枠ルール（-60%以下）を優先。</div>`;
     }
     let hitsHtml = "";
     if(r.hits && r.hits.length){

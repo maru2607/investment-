@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T13:57:51.894387Z",
+  "updated_at": "2026-12-17T14:25:11.757247Z",
   "market": {
-    "vix": 22.2,
+    "vix": 22.0,
     "vix_date": "2026-12-17",
     "panic_label": "やや警戒"
   },
@@ -150,8 +150,8 @@
       "play_zone": false,
       "play_zone_threshold": -60,
       "trend_label": "長期トレンドが崩れた下落",
-      "verdict": "様子見",
-      "verdict_reason": "下げ止まり待ち",
+      "verdict": "暴落買い時",
+      "verdict_reason": "コロナ級の下落",
       "signal": "strong",
       "hit_count": 4,
       "hits": [
@@ -189,39 +189,39 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 45534.92,
-      "rsi14": 32.61,
-      "cci14": -63.69,
+      "price": 45185.69,
+      "rsi14": 31.48,
+      "cci14": -68.37,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -25.93,
-      "ma200_deviation_pct": -34.13,
-      "drawdown_from_1y_high_pct": -47.42,
+      "ma50_deviation_pct": -26.49,
+      "ma200_deviation_pct": -34.63,
+      "drawdown_from_1y_high_pct": -47.82,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
       "play_zone_threshold": null,
       "trend_label": "長期トレンドが崩れた下落",
-      "verdict": "様子見",
-      "verdict_reason": "下げ止まり待ち",
+      "verdict": "暴落買い時",
+      "verdict_reason": "コロナ級の下落",
       "signal": "strong",
       "hit_count": 4,
       "hits": [
-        "RSI(32.6)が35以下で売られすぎ",
-        "50日線より-25.9%下",
-        "200日線より-34.1%下",
-        "1年高値から-47.4%下落"
+        "RSI(31.5)が35以下で売られすぎ",
+        "50日線より-26.5%下",
+        "200日線より-34.6%下",
+        "1年高値から-47.8%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1444.16,
-      "rsi14": 39.62,
-      "cci14": -24.38,
+      "price": 1437.59,
+      "rsi14": 38.95,
+      "cci14": -25.72,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -18.88,
-      "ma200_deviation_pct": -29.33,
-      "drawdown_from_1y_high_pct": -47.99,
+      "ma50_deviation_pct": -19.25,
+      "ma200_deviation_pct": -29.65,
+      "drawdown_from_1y_high_pct": -48.22,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -232,9 +232,9 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-18.9%下",
-        "200日線より-29.3%下",
-        "1年高値から-48.0%下落"
+        "50日線より-19.2%下",
+        "200日線より-29.7%下",
+        "1年高値から-48.2%下落"
       ]
     }
   ],
