@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T04:11:32.916043Z",
+  "updated_at": "2026-12-19T01:34:14.714431Z",
   "market": {
-    "vix": 20.4,
-    "vix_date": "2026-12-17",
-    "panic_label": "やや警戒"
+    "vix": 17.4,
+    "vix_date": "2026-12-18",
+    "panic_label": "平常"
   },
   "results": [
     {
@@ -192,13 +192,13 @@
     {
       "symbol": "GLDM",
       "name": "SPDR Gold MiniShares(金)",
-      "price": 72.35,
-      "rsi14": 42.51,
-      "cci14": -77.03,
+      "price": 73.23,
+      "rsi14": 45.78,
+      "cci14": -20.78,
       "cci_threshold": -100,
-      "ma50_deviation_pct": -6.18,
-      "ma200_deviation_pct": -15.02,
-      "drawdown_from_1y_high_pct": -32.24,
+      "ma50_deviation_pct": -4.85,
+      "ma200_deviation_pct": -13.84,
+      "drawdown_from_1y_high_pct": -31.41,
       "high_volatility": false,
       "leveraged": false,
       "play_zone": false,
@@ -209,9 +209,9 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-6.2%下",
-        "200日線より-15.0%下",
-        "1年高値から-32.2%下落"
+        "50日線より-4.8%下",
+        "200日線より-13.8%下",
+        "1年高値から-31.4%下落"
       ]
     },
     {
@@ -242,39 +242,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 44722.1,
-      "rsi14": 29.93,
-      "cci14": -73.33,
+      "price": 46695.91,
+      "rsi14": 36.51,
+      "cci14": 0.47,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -27.23,
-      "ma200_deviation_pct": -35.3,
-      "drawdown_from_1y_high_pct": -48.36,
-      "high_volatility": true,
-      "leveraged": false,
-      "play_zone": false,
-      "play_zone_threshold": null,
-      "trend_label": "長期トレンドが崩れた下落",
-      "verdict": "様子見",
-      "verdict_reason": "下げ止まり待ち",
-      "signal": "strong",
-      "hit_count": 4,
-      "hits": [
-        "RSI(29.9)が35以下で売られすぎ",
-        "50日線より-27.2%下",
-        "200日線より-35.3%下",
-        "1年高値から-48.4%下落"
-      ]
-    },
-    {
-      "symbol": "ETH-USD",
-      "name": "イーサリアム",
-      "price": 1426.9,
-      "rsi14": 37.84,
-      "cci14": 7.08,
-      "cci_threshold": -150,
-      "ma50_deviation_pct": -19.84,
-      "ma200_deviation_pct": -30.17,
-      "drawdown_from_1y_high_pct": -48.61,
+      "ma50_deviation_pct": -23.25,
+      "ma200_deviation_pct": -32.33,
+      "drawdown_from_1y_high_pct": -46.08,
       "high_volatility": true,
       "leveraged": false,
       "play_zone": false,
@@ -285,9 +259,34 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-19.8%下",
-        "200日線より-30.2%下",
-        "1年高値から-48.6%下落"
+        "50日線より-23.2%下",
+        "200日線より-32.3%下",
+        "1年高値から-46.1%下落"
+      ]
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "イーサリアム",
+      "price": 1552.08,
+      "rsi14": 49.43,
+      "cci14": 175.14,
+      "cci_threshold": -150,
+      "ma50_deviation_pct": -12.12,
+      "ma200_deviation_pct": -23.96,
+      "drawdown_from_1y_high_pct": -44.1,
+      "high_volatility": true,
+      "leveraged": false,
+      "play_zone": false,
+      "play_zone_threshold": null,
+      "trend_label": "長期トレンドが崩れた下落",
+      "verdict": "様子見",
+      "verdict_reason": "下げ止まり待ち",
+      "signal": "strong",
+      "hit_count": 3,
+      "hits": [
+        "50日線より-12.1%下",
+        "200日線より-24.0%下",
+        "1年高値から-44.1%下落"
       ]
     }
   ],
