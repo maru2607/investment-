@@ -263,7 +263,8 @@
   指標は配当調整済み価格で計算（外部サイトのCCIと少し違うことがあります）。<br>
   買い時寄り＝2つ以上＋200日線-5%以内。様子見（下げ止まり待ち）＝該当あり＋200日線-5%超。様子見（押し目が浅い）＝1つだけ。平常＝該当なし。<strong>目安で、買い推奨ではありません。</strong><br>
   暴落買い時（VOO・QQQ・VGK・VT・VYMのみ）＝1年高値-30%以下＋200日線-15%以下＋RSI≤35かCCI≤-100。10年に1回あるかないかの暴落向けです。<br>
-  SPXL遊び枠: 暴落買い時の対象外。3倍レバレッジで長期保有向けではありません。1年高値-60%以下で半分、さらに-30%で残り。平均単価2倍／3倍／4倍で各1/3売却。ゾーン時はカードに表示します。
+  SPXL遊び枠: 暴落買い時の対象外。3倍レバレッジで長期保有向けではありません。1年高値-60%以下で半分、さらに-30%で残り。平均単価2倍／3倍／4倍で各1/3売却。ゾーン時はカードに表示します。<br>
+  QLD（レバナスETF・2倍）: 5指標・暴落買い時には含めず、タイミング枠で別判定。買い基準はCCI≤-150か1年高値-35%以下、売り基準はCCI≥+150。長期保有向けではありません。
 </div>
 
 <div class="market" id="market-panel" style="display:none;"></div>
@@ -420,6 +421,8 @@ async function fetchSignals(){
 }
 
 function badgeLabel(r){
+  if(r.verdict === "タイミング枠：買い基準") return "タイミング枠：買い基準";
+  if(r.verdict === "タイミング枠：売り基準") return "タイミング枠：売り基準";
   if(r.verdict === "暴落買い時") return "暴落買い時";
   if(r.verdict === "買い時寄り") return "買い時寄り";
   if(r.verdict === "様子見") return r.verdict_reason ? `様子見（${r.verdict_reason}）` : "様子見";
@@ -433,6 +436,7 @@ function badgeLabel(r){
 function verdictRank(r){
   if(r.error) return 5;
   if(r.verdict === "暴落買い時") return 0;
+  if(r.verdict === "タイミング枠：買い基準" || r.verdict === "タイミング枠：売り基準") return 1;
   if(r.verdict === "買い時寄り") return 1;
   if(r.verdict === "様子見" && r.verdict_reason === "下げ止まり待ち") return 2;
   if(r.verdict === "様子見") return 3;
@@ -464,11 +468,14 @@ function renderSignals(data){
       els.signalsList.appendChild(card);
       return;
     }
-    const badgeClass = r.verdict === "暴落買い時" ? "crash" : r.verdict === "買い時寄り" ? "strong" : r.verdict === "様子見" ? "dip" : r.verdict === "平常" ? "none" : r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
+    const badgeClass = r.verdict === "暴落買い時" ? "crash" : (r.verdict === "買い時寄り" || r.verdict === "タイミング枠：買い基準" || r.verdict === "タイミング枠：売り基準") ? "strong" : r.verdict === "様子見" ? "dip" : r.verdict === "平常" ? "none" : r.signal === "strong" ? "strong" : r.signal === "dip" ? "dip" : "none";
     let tags = "";
-    if(r.leveraged) tags += `<span class="tag lev">3倍レバレッジ</span>`;
+    if(r.leveraged) tags += `<span class="tag lev">${r.leverage_multiplier || ""}倍レバレッジ</span>`;
     else if(r.high_volatility) tags += `<span class="tag">値動き大</span>`;
     let playHtml = "";
+    if(r.timing_frame){
+      playHtml = `<div class="play-banner">タイミング枠（QLD直接判定）: 買い CCI≤${r.timing_buy_cci_threshold} か 1年高値${r.timing_buy_drawdown_threshold}%以下／売り CCI≥+${r.timing_sell_cci_threshold}。上限10万円程度、長期保有向けではありません。</div>`;
+    }
     if(r.play_zone){
       playHtml = `<div class="play-banner">遊び枠：買いゾーン（1年高値比 ${r.drawdown_from_1y_high_pct ?? "-"}%／基準 ${r.play_zone_threshold ?? "-"}%以下）。別ルールです。</div>`;
     }
@@ -480,7 +487,7 @@ function renderSignals(data){
     if(r.hit_count >= 1 && r.trend_label){
       trendHtml = `<div class="trend">${r.trend_label}（200日線 ${r.ma200_deviation_pct ?? "-"}%、1年高値から ${r.drawdown_from_1y_high_pct ?? "-"}%）</div>`;
     }
-    const cciLabel = r.high_volatility ? "CCI(14) ※基準-150" : "CCI(14)";
+    const cciLabel = r.timing_frame ? "CCI(14) ※買い-150／売り+150" : r.high_volatility ? "CCI(14) ※基準-150" : "CCI(14)";
     card.innerHTML = `
       <div class="card-top">
         <div>
@@ -490,7 +497,7 @@ function renderSignals(data){
         <div style="text-align:right;">
           <div class="price">${r.price ?? "-"}</div>
           <span class="badge ${badgeClass}">${badgeLabel(r)}</span>
-          <div class="name">${r.hit_count ?? 0} / 5指標に該当</div>
+          <div class="name">${r.timing_frame ? "タイミング枠で別判定" : `${r.hit_count ?? 0} / 5指標に該当`}</div>
         </div>
       </div>
       ${playHtml}

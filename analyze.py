@@ -48,8 +48,17 @@ SYMBOL_ALIASES = {
 # ボラティリティが高く、CCI -100 ではシグナルが頻出しすぎる銘柄。
 # 過去3年の実測で、CCI(14) が -150 以下になる日の割合が全銘柄で 6〜8% に揃うため、
 # この4銘柄だけ CCI の閾値を -150 にする(他は -100)。
-HIGH_VOLATILITY_SYMBOLS = {"BTC-USD", "ETH-USD", "SPXL", "SOXL"}
-LEVERAGED_SYMBOLS = {"SPXL", "SOXL"}
+HIGH_VOLATILITY_SYMBOLS = {"BTC-USD", "ETH-USD", "SPXL", "SOXL", "QLD"}
+LEVERAGED_SYMBOLS = {"SPXL", "SOXL", "QLD"}
+LEVERAGE_MULTIPLIER = {"SPXL": 3, "SOXL": 3, "QLD": 2}
+
+# QLD(レバナスETF)は通常の5指標・暴落買い時には含めず、タイミング枠として別判定する。
+# 買い: CCI(14) -150以下、または1年高値から-35%以下(QQQ-20%相当の目安)。
+# 売り: CCI(14) +150以上。金額はタイミング枠合計50万〜100万円の内側で上限10万円程度。
+TIMING_FRAME_SYMBOLS = {"QLD"}
+TIMING_BUY_CCI_THRESHOLD = -150
+TIMING_SELL_CCI_THRESHOLD = 150
+TIMING_BUY_DRAWDOWN_THRESHOLD = -35
 
 # レバレッジ遊び枠の買いゾーン。メインの5指標とは別の物差しで、
 # 1年高値からの下落率がこの深さに達したら「遊び枠:買いゾーン」を併記する。
@@ -181,7 +190,33 @@ def analyze_ticker(symbol: str, name: str):
         and ma200_dev_pct <= CRASH_MA200_DEV_THRESHOLD
         and ((pd.notna(rsi) and rsi <= RSI_THRESHOLD) or (pd.notna(cci) and cci <= CRASH_CCI_THRESHOLD))
     )
-    if crash_buy:
+    timing_buy = bool(
+        fetch_symbol in TIMING_FRAME_SYMBOLS
+        and (
+            (pd.notna(cci) and cci <= TIMING_BUY_CCI_THRESHOLD)
+            or (drawdown_pct is not None and drawdown_pct <= TIMING_BUY_DRAWDOWN_THRESHOLD)
+        )
+    )
+    timing_sell = bool(
+        fetch_symbol in TIMING_FRAME_SYMBOLS
+        and pd.notna(cci)
+        and cci >= TIMING_SELL_CCI_THRESHOLD
+    )
+    if fetch_symbol in TIMING_FRAME_SYMBOLS:
+        # QLDは5指標の該当数では判定しない。表示用のhitsもタイミング基準だけに絞る。
+        hits = []
+        if pd.notna(cci) and cci <= TIMING_BUY_CCI_THRESHOLD:
+            hits.append(f"CCI({cci:.1f})が{TIMING_BUY_CCI_THRESHOLD}以下で買い基準")
+        if drawdown_pct is not None and drawdown_pct <= TIMING_BUY_DRAWDOWN_THRESHOLD:
+            hits.append(f"1年高値から{drawdown_pct:.1f}%下落し買い基準")
+        if timing_sell:
+            hits.append(f"CCI({cci:.1f})が+{TIMING_SELL_CCI_THRESHOLD}以上で売り基準")
+        hit_count = len(hits)
+        signal = "timing_buy" if timing_buy else "timing_sell" if timing_sell else "none"
+        verdict = "タイミング枠：買い基準" if timing_buy else "タイミング枠：売り基準" if timing_sell else "平常"
+        verdict_reason = "QLD直接判定" if timing_buy or timing_sell else None
+        trend_label = None
+    elif crash_buy:
         verdict = "暴落買い時"
         verdict_reason = "10年に1回級の下落"
     elif hit_count == 0:
@@ -209,6 +244,13 @@ def analyze_ticker(symbol: str, name: str):
         "drawdown_from_1y_high_pct": round(float(drawdown_pct), 2) if drawdown_pct is not None else None,
         "high_volatility": high_vol,
         "leveraged": fetch_symbol in LEVERAGED_SYMBOLS,
+        "leverage_multiplier": LEVERAGE_MULTIPLIER.get(fetch_symbol),
+        "timing_frame": fetch_symbol in TIMING_FRAME_SYMBOLS,
+        "timing_buy": timing_buy,
+        "timing_sell": timing_sell,
+        "timing_buy_cci_threshold": TIMING_BUY_CCI_THRESHOLD if fetch_symbol in TIMING_FRAME_SYMBOLS else None,
+        "timing_sell_cci_threshold": TIMING_SELL_CCI_THRESHOLD if fetch_symbol in TIMING_FRAME_SYMBOLS else None,
+        "timing_buy_drawdown_threshold": TIMING_BUY_DRAWDOWN_THRESHOLD if fetch_symbol in TIMING_FRAME_SYMBOLS else None,
         "play_zone": bool(
             fetch_symbol in PLAY_ZONE_DRAWDOWN
             and drawdown_pct is not None
@@ -301,7 +343,7 @@ def main():
         "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
         "market": fetch_market_panic(),
         "results": results,
-        "has_active_signal": any(r.get("signal") in ("dip", "strong") for r in results),
+        "has_active_signal": any(r.get("signal") in ("dip", "strong", "timing_buy", "timing_sell") for r in results),
     }
 
     output = _sanitize(output)
