@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T02:44:06.180155Z",
+  "updated_at": "2026-12-26T02:33:59.825381Z",
   "market": {
     "vix": 14.8,
     "vix_date": "2026-12-24",
@@ -302,13 +302,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 49453.3,
-      "rsi14": 48.06,
-      "cci14": 173.51,
+      "price": 50033.26,
+      "rsi14": 49.59,
+      "cci14": 170.72,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -13.44,
-      "ma200_deviation_pct": -27.82,
-      "drawdown_from_1y_high_pct": -42.9,
+      "ma50_deviation_pct": -11.61,
+      "ma200_deviation_pct": -26.9,
+      "drawdown_from_1y_high_pct": -42.23,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -326,21 +326,21 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-13.4%下",
-        "200日線より-27.8%下",
-        "1年高値から-42.9%下落"
+        "50日線より-11.6%下",
+        "200日線より-26.9%下",
+        "1年高値から-42.2%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1566.0,
-      "rsi14": 51.43,
-      "cci14": 113.94,
+      "price": 1588.55,
+      "rsi14": 53.32,
+      "cci14": 121.86,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -6.55,
-      "ma200_deviation_pct": -23.08,
-      "drawdown_from_1y_high_pct": -43.6,
+      "ma50_deviation_pct": -4.46,
+      "ma200_deviation_pct": -21.95,
+      "drawdown_from_1y_high_pct": -42.79,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -358,9 +358,9 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-6.5%下",
-        "200日線より-23.1%下",
-        "1年高値から-43.6%下落"
+        "50日線より-4.5%下",
+        "200日線より-21.9%下",
+        "1年高値から-42.8%下落"
       ]
     },
     {
