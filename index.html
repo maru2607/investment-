@@ -268,6 +268,7 @@
 </div>
 
 <div class="market" id="market-panel" style="display:none;"></div>
+<div id="fomc-panel" style="display:none; font-size:0.8rem; color:var(--muted); margin:-8px 0 16px; padding:0 4px;"></div>
 
 <section>
   <div class="section-head">
@@ -442,6 +443,40 @@ function verdictRank(r){
   if(r.verdict === "様子見") return 3;
   return 4;
 }
+
+// FOMC日程（決定発表日・米国時間。判定には使わない）
+const FOMC_DATES = [
+  { date: "2027-01-27" }, { date: "2027-03-17" }, { date: "2027-04-28" },
+  { date: "2027-06-09" }, { date: "2027-07-28" }, { date: "2027-09-15" },
+  { date: "2027-10-27", note: "戦略会合・金利決定なし" },
+  { date: "2027-11-17" }, { date: "2028-01-26" },
+];
+function fomcAnnounceUtc(dateStr){
+  const [y, m, d] = dateStr.split("-").map(Number);
+  // 米国夏時間: 3月第2日曜〜11月第1日曜。発表14:00 ET = 夏18:00 UTC／冬19:00 UTC
+  const nthSunday = (yy, mm, n) => { const first = new Date(Date.UTC(yy, mm - 1, 1)).getUTCDay(); return 1 + ((7 - first) % 7) + (n - 1) * 7; };
+  const dstStart = Date.UTC(y, 2, nthSunday(y, 3, 2));
+  const dstEnd = Date.UTC(y, 10, nthSunday(y, 11, 1));
+  const dayUtc = Date.UTC(y, m - 1, d);
+  const dst = dayUtc >= dstStart && dayUtc < dstEnd;
+  return new Date(dayUtc + (dst ? 18 : 19) * 3600000);
+}
+function renderFomc(){
+  const panel = document.getElementById("fomc-panel");
+  const now = new Date();
+  const next = FOMC_DATES.map(f => ({ ...f, at: fomcAnnounceUtc(f.date) })).find(f => f.at > now);
+  if(!next){ panel.style.display = "none"; return; }
+  const jst = new Date(next.at.getTime() + 9 * 3600000);
+  const [y, m, d] = next.date.split("-").map(Number);
+  const todayJst = new Date(now.getTime() + 9 * 3600000);
+  const days = Math.round((Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate())
+    - Date.UTC(todayJst.getUTCFullYear(), todayJst.getUTCMonth(), todayJst.getUTCDate())) / 86400000) - 1;
+  const when = days <= 0 ? "今夜発表" : `あと${days}日`;
+  const note = next.note ? `・${next.note}` : "";
+  panel.textContent = `次回FOMC：${m}月${d}日（日本時間${jst.getUTCMonth() + 1}月${jst.getUTCDate()}日未明${note}）・${when}`;
+  panel.style.display = "";
+}
+renderFomc();
 
 function renderMarket(m){
   if(!m || m.vix == null){
