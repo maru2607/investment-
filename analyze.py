@@ -266,39 +266,59 @@ def analyze_ticker(symbol: str, name: str):
     }
 
 
-def fetch_market_panic():
-    """市場全体のパニック度を VIX の直近終値で取得する(2026-12-10追加)。
-
-    VIX は米国市場全体の不安度を見る背景情報で、個別銘柄の判定には使わない。
-    取得に失敗しても本体の判定は止めず、None を返す。
-    区分: 20未満=平常 / 20〜30=やや警戒 / 30〜40=警戒 / 40以上=パニック。
-    """
+def _fetch_last_close(symbol):
+    """直近終値と前日終値を返す。失敗したら (None, None, None)。"""
     for _ in range(3):
         try:
-            df = yf.download("^VIX", period="5d", interval="1d", progress=False, auto_adjust=False)
+            df = yf.download(symbol, period="7d", interval="1d", progress=False, auto_adjust=False)
             if df is not None and not df.empty:
                 if isinstance(df.columns, pd.MultiIndex):
                     df.columns = df.columns.get_level_values(0)
                 close = df["Close"].dropna()
                 if len(close):
-                    vix = float(close.iloc[-1])
-                    if vix < 20:
-                        label = "平常"
-                    elif vix < 30:
-                        label = "やや警戒"
-                    elif vix < 40:
-                        label = "警戒"
-                    else:
-                        label = "パニック"
-                    return {
-                        "vix": round(vix, 1),
-                        "vix_date": str(close.index[-1].date()),
-                        "panic_label": label,
-                    }
+                    prev = float(close.iloc[-2]) if len(close) >= 2 else None
+                    return float(close.iloc[-1]), str(close.index[-1].date()), prev
         except Exception:
             pass
         time.sleep(3)
-    return None
+    return None, None, None
+
+
+def fetch_market_panic():
+    """市場全体のパニック度を VIX の直近終値で取得する(2026-12-10追加)。
+
+    VIX は米国市場全体の不安度を見る背景情報で、個別銘柄の判定には使わない。
+    米10年金利(^TNX、値は%)とドル円(JPY=X)も背景情報として添える(2026-12-28追加)。
+    取得に失敗した項目は省略し、本体の判定は止めない。全て失敗したら None。
+    区分: 20未満=平常 / 20〜30=やや警戒 / 30〜40=警戒 / 40以上=パニック。
+    """
+    market = {}
+    vix, vix_date, _ = _fetch_last_close("^VIX")
+    if vix is not None:
+        if vix < 20:
+            label = "平常"
+        elif vix < 30:
+            label = "やや警戒"
+        elif vix < 40:
+            label = "警戒"
+        else:
+            label = "パニック"
+        market.update({"vix": round(vix, 1), "vix_date": vix_date, "panic_label": label})
+    tnx, tnx_date, tnx_prev = _fetch_last_close("^TNX")
+    if tnx is not None:
+        market.update({
+            "tnx": round(tnx, 2),
+            "tnx_date": tnx_date,
+            "tnx_change": round(tnx - tnx_prev, 2) if tnx_prev is not None else None,
+        })
+    usdjpy, usdjpy_date, usdjpy_prev = _fetch_last_close("JPY=X")
+    if usdjpy is not None:
+        market.update({
+            "usdjpy": round(usdjpy, 1),
+            "usdjpy_date": usdjpy_date,
+            "usdjpy_change": round(usdjpy - usdjpy_prev, 1) if usdjpy_prev is not None else None,
+        })
+    return market or None
 
 
 def _sanitize(obj):

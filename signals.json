@@ -1,9 +1,15 @@
 {
-  "updated_at": "2026-12-28T02:19:20.866395Z",
+  "updated_at": "2026-12-28T10:42:22.519923Z",
   "market": {
-    "vix": 14.8,
-    "vix_date": "2026-12-24",
-    "panic_label": "平常"
+    "vix": 17.1,
+    "vix_date": "2026-12-28",
+    "panic_label": "平常",
+    "tnx": 5.03,
+    "tnx_date": "2026-12-24",
+    "tnx_change": 0.0,
+    "usdjpy": 161.8,
+    "usdjpy_date": "2026-12-24",
+    "usdjpy_change": 0.2
   },
   "results": [
     {
@@ -302,13 +308,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 48600.16,
-      "rsi14": 45.94,
-      "cci14": 92.33,
+      "price": 48108.61,
+      "rsi14": 44.56,
+      "cci14": 58.25,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -12.48,
-      "ma200_deviation_pct": -28.86,
-      "drawdown_from_1y_high_pct": -43.88,
+      "ma50_deviation_pct": -12.56,
+      "ma200_deviation_pct": -29.51,
+      "drawdown_from_1y_high_pct": -44.45,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -326,21 +332,21 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-12.5%下",
-        "200日線より-28.9%下",
-        "1年高値から-43.9%下落"
+        "50日線より-12.6%下",
+        "200日線より-29.5%下",
+        "1年高値から-44.4%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1561.99,
-      "rsi14": 50.76,
-      "cci14": 72.79,
+      "price": 1531.02,
+      "rsi14": 47.67,
+      "cci14": 38.94,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -4.53,
-      "ma200_deviation_pct": -23.23,
-      "drawdown_from_1y_high_pct": -43.74,
+      "ma50_deviation_pct": -5.76,
+      "ma200_deviation_pct": -24.73,
+      "drawdown_from_1y_high_pct": -44.86,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -358,9 +364,9 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-4.5%下",
-        "200日線より-23.2%下",
-        "1年高値から-43.7%下落"
+        "50日線より-5.8%下",
+        "200日線より-24.7%下",
+        "1年高値から-44.9%下落"
       ]
     },
     {
