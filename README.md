@@ -1,7 +1,7 @@
 # ETF シグナル・ウォッチ
 
 ETFの「押し目」を毎日自動チェックし、iPhoneに通知するための個人用ツールです。
-GitHub Actions が毎日指標を計算し、GitHub Pages 上のページとJSONを更新します。
+GitHub Actions が毎日指標を計算し、GitHub Pages 上のページとJSONを更新します。ページを開いた時点でデータが15分以上古い場合は、GitHub連携トークン（Actions権限つき）でActionsを自動起動し、完了後に再描画します。
 iPhoneのショートカット(オートメーション)がそのJSONを定期的にチェックして通知を出します。
 
 ## 参照している指標
@@ -46,12 +46,12 @@ iPadやiPhoneのブラウザから github.com にアクセスし、新しいリ�
 **Actions** タブを開き、ワークフローを一度手動実行(`Run workflow`)して `signals.json` が正しく更新されるか確認してください。
 初期状態では UTC 22:30(日本時間 翌7:30)に毎日自動実行されます。時刻を変えたい場合は `daily.yml` の `cron` を編集してください。
 
-### 4. Personal Access Token(銘柄追加用)
+### 4. Personal Access Token(銘柄追加・自動更新用)
 
-ページ上で銘柄を追加/削除するには、GitHubの個人アクセストークンが必要です。
+ページ上で銘柄を追加/削除したり、開いた時に自動更新したりするには、GitHubの個人アクセストークンが必要です。
 
 1. GitHubの **Settings → Developer settings → Personal access tokens → Fine-grained tokens** で新規作成
-2. 対象リポジトリのみに絞り、`Contents: Read and write` 権限を付与
+2. 対象リポジトリのみに絞り、`Contents: Read and write` と `Actions: Read and write` 権限を付与
 3. 発行されたトークンを、公開ページの「GitHub連携の設定」欄に、ユーザー名・リポジトリ名とあわせて入力して保存
 
 トークンはその端末のブラウザ内だけに保存され、GitHub API呼び出し以外には使われません。

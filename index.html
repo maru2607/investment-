@@ -258,7 +258,7 @@
 </header>
 
 <div class="note">
-  米国市場中は<strong>15分ごとに暫定値</strong>、朝7:30頃に前日終値で確定。暫定値は日中変わります。<br>
+  開いた時点で15分以上古い場合は自動で更新します（GitHub連携の設定が必要）。朝7:30頃に前日終値で確定し、米国市場中は暫定値です。<br>
   判定（5指標）: RSI≤35／CCI≤-100（BTC・ETH・SPXLは≤-150）／50日線-3%以下／200日線-5%以下／1年高値-10%以下。<br>
   指標は配当調整済み価格で計算（外部サイトのCCIと少し違うことがあります）。<br>
   買い時寄り＝2つ以上＋200日線-5%以内。様子見（下げ止まり待ち）＝該当あり＋200日線-5%超。様子見（押し目が浅い）＝1つだけ。平常＝該当なし。<strong>目安で、買い推奨ではありません。</strong><br>
@@ -273,10 +273,11 @@
 <section>
   <div class="section-head">
     <h2>現在のシグナル</h2>
-    <a class="link-btn" href="https://github.com/maru2607/investment-/actions/workflows/daily.yml" target="_blank" rel="noopener">GitHubで手動更新</a>
+    <span><button class="small" id="refresh-btn">今すぐ更新</button>
+    <a class="link-btn" href="https://github.com/maru2607/investment-/actions/workflows/daily.yml" target="_blank" rel="noopener">GitHubで手動更新</a></span>
   </div>
   <div id="signals-list">読み込み中...</div>
-  <div class="status-msg" id="refresh-status">手動更新: ボタン先で「Run workflow」→1〜3分後にこのページを再読み込み。</div>
+  <div class="status-msg" id="refresh-status"></div>
 </section>
 
 <section>
@@ -294,12 +295,12 @@
   <details class="token-box">
     <summary>GitHub連携の設定(初回のみ)</summary>
     <div class="status-msg">
-銘柄の追加/削除に必要。トークンはこの端末内(localStorage)にのみ保存されます。
+銘柄の追加/削除と、開いた時の自動更新に必要。トークンはこの端末内(localStorage)にのみ保存されます。
     </div>
     <ol>
       <li>GitHub Settings → Developer settings → <strong>Fine-grained tokens</strong> で作成</li>
       <li>Repository access: <strong>Only select repositories</strong> で investment- のみ</li>
-      <li>Permissions: <strong>Contents: Read and write</strong> のみ（Actions権限は不要）</li>
+      <li>Permissions: <strong>Contents: Read and write</strong> と <strong>Actions: Read and write</strong>（自動更新に必要）</li>
       <li>下の欄に貼って保存</li>
     </ol>
     <div class="status-msg">
@@ -335,6 +336,7 @@ const els = {
   newName: document.getElementById("new-name"),
   addBtn: document.getElementById("add-btn"),
   refreshStatus: document.getElementById("refresh-status"),
+  refreshBtn: document.getElementById("refresh-btn"),
   ghOwner: document.getElementById("gh-owner"),
   ghRepo: document.getElementById("gh-repo"),
   ghToken: document.getElementById("gh-token"),
@@ -410,16 +412,95 @@ els.testConnBtn.addEventListener("click", async () => {
 
 renderSavedStatus();
 
+let currentUpdatedAt = null;
 async function fetchSignals(){
   try{
-    const res = await fetch(SIGNALS_URL, { cache: "no-store" });
+    const res = await fetch("signals.json?t=" + Date.now(), { cache: "no-store" });
     const data = await res.json();
+    currentUpdatedAt = data.updated_at;
     renderSignals(data);
+    maybeAutoRefresh(data);
   }catch(e){
     els.signalsList.textContent = "データを取得できません。";
     els.updated.textContent = "";
   }
 }
+
+// 開いた時点で15分以上古ければ、GitHub Actionsを起動して最新化する(2027-01-01追加)。
+// 判定は従来どおりActions側のanalyze.py(配当調整済み価格)で行い、
+// ブラウザは起動と再取得・再描画だけを担当する。起動にはトークンのActions権限が必要。
+const STALE_MS = 15 * 60 * 1000;
+function maybeAutoRefresh(data){
+  const age = Date.now() - new Date(data.updated_at).getTime();
+  if(!(age > STALE_MS)) return;
+  const cfg = loadConfig();
+  if(!cfg.owner || !cfg.repo || !cfg.token){
+    els.refreshStatus.textContent = "開いた時に自動更新するには、下の「GitHub連携の設定」が必要です。";
+    return;
+  }
+  triggerRefresh(false);
+}
+
+async function triggerRefresh(force){
+  const cfg = loadConfig();
+  if(!cfg.owner || !cfg.repo || !cfg.token){
+    els.refreshStatus.textContent = "自動更新には、下の「GitHub連携の設定」が必要です。";
+    return;
+  }
+  // 開くたびの無制限起動を防ぐ: 前回起動から15分以内は起動しない(手動ボタンは2分)
+  const last = Number(localStorage.getItem("last_dispatch_at") || 0);
+  const wait = force ? 2 * 60 * 1000 : STALE_MS;
+  if(Date.now() - last < wait){
+    if(force) els.refreshStatus.textContent = "更新直後のため、少し待ってからお試しください。";
+    return;
+  }
+  localStorage.setItem("last_dispatch_at", String(Date.now()));
+  els.refreshStatus.textContent = "最新データに更新中…（1〜3分ほど）";
+  els.refreshBtn.disabled = true;
+  try{
+    const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/daily.yml/dispatches`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    if(res.status === 204){
+      pollForUpdate(currentUpdatedAt);
+    }else if(res.status === 403 || res.status === 404){
+      els.refreshStatus.textContent = "自動更新できません。トークンにActions権限（Read and write）を追加してください。";
+      els.refreshBtn.disabled = false;
+    }else{
+      els.refreshStatus.textContent = `自動更新に失敗しました（${res.status}）。`;
+      els.refreshBtn.disabled = false;
+    }
+  }catch(e){
+    els.refreshStatus.textContent = "自動更新の通信に失敗しました。";
+    els.refreshBtn.disabled = false;
+  }
+}
+
+async function pollForUpdate(prevUpdatedAt){
+  for(let i = 0; i < 16; i++){
+    await new Promise(r => setTimeout(r, 15000));
+    try{
+      const res = await fetch("signals.json?t=" + Date.now(), { cache: "no-store" });
+      const data = await res.json();
+      if(data.updated_at && data.updated_at !== prevUpdatedAt){
+        currentUpdatedAt = data.updated_at;
+        renderSignals(data);
+        els.refreshStatus.textContent = "最新データに更新しました。";
+        els.refreshBtn.disabled = false;
+        return;
+      }
+    }catch(e){ /* 次のポーリングで再試行 */ }
+  }
+  els.refreshStatus.textContent = "更新の反映を確認できませんでした。少し待って再読み込みしてください。";
+  els.refreshBtn.disabled = false;
+}
+
+els.refreshBtn.addEventListener("click", () => triggerRefresh(true));
 
 function badgeLabel(r){
   if(r.verdict === "タイミング枠：買い基準") return "タイミング枠：買い基準";
