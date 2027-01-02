@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:05:31.418913Z",
+  "updated_at": "2027-01-02T02:52:05.698981Z",
   "market": {
     "vix": 17.7,
     "vix_date": "2026-12-31",
@@ -7,9 +7,9 @@
     "tnx": 5.2,
     "tnx_date": "2026-12-31",
     "tnx_change": 0.14,
-    "usdjpy": 162.9,
-    "usdjpy_date": "2027-01-01",
-    "usdjpy_change": 0.4
+    "usdjpy": 162.4,
+    "usdjpy_date": "2026-12-31",
+    "usdjpy_change": -0.3
   },
   "results": [
     {
@@ -309,13 +309,13 @@
     {
       "symbol": "BTC-USD",
       "name": "ビットコイン",
-      "price": 49293.93,
-      "rsi14": 48.37,
-      "cci14": 66.09,
+      "price": 47203.08,
+      "rsi14": 42.66,
+      "cci14": -57.43,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -7.9,
-      "ma200_deviation_pct": -27.53,
-      "drawdown_from_1y_high_pct": -43.08,
+      "ma50_deviation_pct": -11.0,
+      "ma200_deviation_pct": -30.5,
+      "drawdown_from_1y_high_pct": -45.49,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -333,21 +333,21 @@
       "signal": "strong",
       "hit_count": 3,
       "hits": [
-        "50日線より-7.9%下",
-        "200日線より-27.5%下",
-        "1年高値から-43.1%下落"
+        "50日線より-11.0%下",
+        "200日線より-30.5%下",
+        "1年高値から-45.5%下落"
       ]
     },
     {
       "symbol": "ETH-USD",
       "name": "イーサリアム",
-      "price": 1593.38,
-      "rsi14": 53.7,
-      "cci14": 106.45,
+      "price": 1542.4,
+      "rsi14": 48.14,
+      "cci14": -44.65,
       "cci_threshold": -150,
-      "ma50_deviation_pct": -0.11,
-      "ma200_deviation_pct": -21.6,
-      "drawdown_from_1y_high_pct": -42.61,
+      "ma50_deviation_pct": -2.73,
+      "ma200_deviation_pct": -24.07,
+      "drawdown_from_1y_high_pct": -44.45,
       "high_volatility": true,
       "leveraged": false,
       "leverage_multiplier": null,
@@ -365,8 +365,8 @@
       "signal": "strong",
       "hit_count": 2,
       "hits": [
-        "200日線より-21.6%下",
-        "1年高値から-42.6%下落"
+        "200日線より-24.1%下",
+        "1年高値から-44.4%下落"
       ]
     },
     {
